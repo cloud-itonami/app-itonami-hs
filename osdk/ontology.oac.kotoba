@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hs
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hsmurakumoclassification.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hs")
+  (:iri-base "https://itonami.cloud/ns/hs-murakumo-classification#")
+
+  (class :hs-murakumo-classification/ClassificationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:hs-murakumo-classification/DomainGovernedArtifact])
+    (:primary-key :hs-murakumo-classification/entityId)
+    (:required [:hs-murakumo-classification/entityId :hs-murakumo-classification/planName :hs-murakumo-classification/constitutionalStatus :hs-murakumo-classification/actorBoundary :hs-murakumo-classification/scaffoldFlag :hs-murakumo-classification/ceiling])
+    (:invariant "A MurakumoPlanBoundary must declare :scaffold true and :constitutionalStatus 'attested-plan'; no network, graph, or PDS side-effects are per")
+    (:meaning "Pure-function planning boundary that describes classification effects without executing them"))
+
+  (class :hs-murakumo-classification/TariffHeading
+    (:extends [:kotoba/Resource])
+    (:implements [:hs-murakumo-classification/DomainGovernedArtifact])
+    (:primary-key :hs-murakumo-classification/entityId)
+    (:required [:hs-murakumo-classification/entityId :hs-murakumo-classification/headingCode :hs-murakumo-classification/sectionCode :hs-murakumo-classification/chapterCode :hs-murakumo-classification/description :hs-murakumo-classification/depthLevel])
+    (:invariant "Every TariffHierarchyNode must have a depthLevel between 1 and 4, and its parent code must be resolvable within the same hierarchy path.")
+    (:meaning "Node in the HS section/chapter/heading/subheading hierarchy"))
+
+  (class :hs-murakumo-classification/TradeGood
+    (:extends [:kotoba/Resource])
+    (:implements [:hs-murakumo-classification/DomainGovernedArtifact])
+    (:primary-key :hs-murakumo-classification/entityId)
+    (:required [:hs-murakumo-classification/entityId :hs-murakumo-classification/gtin :hs-murakumo-classification/cpcCode :hs-murakumo-classification/isicCode :hs-murakumo-classification/goodsDescription :hs-murakumo-classification/originCountryCode])
+    (:invariant "An EffectDescriptionEnvelope must set :requiresExecution true when the effect cannot be applied purely, and must reference a valid TariffHie")
+    (:meaning "Declarative envelope wrapping a classification effect description"))
+
+  (class :hs-murakumo-classification/RegulatoryOverlay
+    (:extends [:kotoba/Resource])
+    (:implements [:hs-murakumo-classification/DomainGovernedArtifact])
+    (:primary-key :hs-murakumo-classification/entityId)
+    (:required [:hs-murakumo-classification/entityId :hs-murakumo-classification/jurisdictionCode :hs-murakumo-classification/overlayType :hs-murakumo-classification/effectiveFrom :hs-murakumo-classification/effectiveUntil :hs-murakumo-classification/isActive])
+    (:invariant "A GovernanceManifest must contain a valid DID in .well-known/did.json and must not declare any runtime execution capabilities.")
+    (:meaning "JSON-LD manifest declaring actor identity and governance constraints"))
+
+  (class :hs-murakumo-classification/EffectDescription
+    (:extends [:kotoba/Resource])
+    (:implements [:hs-murakumo-classification/DomainGovernedArtifact])
+    (:primary-key :hs-murakumo-classification/entityId)
+    (:required [:hs-murakumo-classification/entityId :hs-murakumo-classification/effectKind :hs-murakumo-classification/targetHeadingCode :hs-murakumo-classification/confidence :hs-murakumo-classification/requiresExecution :hs-murakumo-classification/generatedAt])
+    (:invariant "A RegulatoryOverlayScope must have effectiveFrom strictly before effectiveUntil, and isActive must be consistent with the current timestamp")
+    (:meaning "Scoped regulatory or tariff overlay bound to a jurisdiction and time window"))
+
+  (class :hs-murakumo-classification/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:hs-murakumo-classification/DomainGovernedArtifact])
+    (:primary-key :hs-murakumo-classification/entityId)
+    (:required [:hs-murakumo-classification/entityId :hs-murakumo-classification/actorId :hs-murakumo-classification/manifestVersion :hs-murakumo-classification/governanceConstraints :hs-murakumo-classification/pipelineBoundary :hs-murakumo-classification/lastValidatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The JSON-LD manifest declaring actor identity, governance constraints, and pipeline boundaries for the murakumo actor."))
+
+  (relation :hs-murakumo-classification/producesEffectDescription
+    (:from :hs-murakumo-classification/ClassificationPlan)
+    (:to :hs-murakumo-classification/EffectDescription)
+    (:foreign-key :hs-murakumo-classification/entityId))
+
+  (relation :hs-murakumo-classification/classifiesTradeGood
+    (:from :hs-murakumo-classification/EffectDescription)
+    (:to :hs-murakumo-classification/TradeGood)
+    (:foreign-key :hs-murakumo-classification/entityId))
+
+  (relation :hs-murakumo-classification/targetsTariffHeading
+    (:from :hs-murakumo-classification/EffectDescription)
+    (:to :hs-murakumo-classification/TariffHeading)
+    (:foreign-key :hs-murakumo-classification/entityId))
+
+  (relation :hs-murakumo-classification/modifiesClassification
+    (:from :hs-murakumo-classification/RegulatoryOverlay)
+    (:to :hs-murakumo-classification/TariffHeading)
+    (:foreign-key :hs-murakumo-classification/entityId))
+
+  (relation :hs-murakumo-classification/governsActor
+    (:from :hs-murakumo-classification/ActorManifest)
+    (:to :hs-murakumo-classification/ClassificationPlan)
+    (:foreign-key :hs-murakumo-classification/entityId))
+
+  (action :hs-murakumo-classification/register-classification-plan
+    (:target :hs-murakumo-classification/ClassificationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints."))
+
+  (action :hs-murakumo-classification/emit-effect-description
+    (:target :hs-murakumo-classification/EffectDescription)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a declarative effect description produced by a classification plan without executing it."))
+
+  (action :hs-murakumo-classification/apply-regulatory-overlay
+    (:target :hs-murakumo-classification/RegulatoryOverlay)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive."))
+
+  (action :hs-murakumo-classification/validate-actor-manifest
+    (:target :hs-murakumo-classification/ActorManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates the actor manifest against governance constraints and updates the last validation timestamp."))
+
+  (action :hs-murakumo-classification/link-trade-good-to-heading
+    (:target :hs-murakumo-classification/TradeGood)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references."))
+
+)
