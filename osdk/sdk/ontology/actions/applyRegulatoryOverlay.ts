@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applyRegulatoryOverlay {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +29,8 @@ export namespace applyRegulatoryOverlay {
       nullable: false;
       type: 'timestamp';
     };
-    effectiveUntil: {
-      displayName: 'EffectiveUntil';
+    effectiveTo: {
+      displayName: 'EffectiveTo';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -65,10 +71,22 @@ export namespace applyRegulatoryOverlay {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     overlayType: {
       displayName: 'OverlayType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,16 @@ export namespace applyRegulatoryOverlay {
   };
 
   /**
-   * Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive.
+   * Applies a jurisdiction-specific regulatory overlay to a classification plan, constraining classification outcomes.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly effectiveFrom: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveUntil?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly effectiveTo?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +127,11 @@ export namespace applyRegulatoryOverlay {
 
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly overlayType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace applyRegulatoryOverlay {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive.
+     * Applies a jurisdiction-specific regulatory overlay to a classification plan, constraining classification outcomes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyRegulatoryOverlay.Params,
@@ -132,29 +156,32 @@ export namespace applyRegulatoryOverlay {
 }
 
 /**
- * Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive.
+ * Applies a jurisdiction-specific regulatory overlay to a classification plan, constraining classification outcomes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} effectiveFrom
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveUntil]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveTo]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} overlayType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface applyRegulatoryOverlay extends ActionDefinition<applyRegulatoryOverlay.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyRegulatoryOverlay';
-    description: 'Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive.';
+    description: 'Applies a jurisdiction-specific regulatory overlay to a classification plan, constraining classification outcomes.';
     displayName: 'Apply Regulatory Overlay';
     modifiedEntities: {
       RegulatoryOverlay: {

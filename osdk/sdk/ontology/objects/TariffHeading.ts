@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EffectDescription } from './EffectDescription.js';
-import type { RegulatoryOverlay } from './RegulatoryOverlay.js';
+import type { TradeGood } from './TradeGood.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,43 +17,38 @@ import type {
 
 export namespace TariffHeading {
   export type PropertyKeys =
-    | 'chapterCode'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'depthLevel'
     | 'description'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'headingCode'
-    | 'sectionCode'
+    | 'level'
+    | 'ontologyVerificationState'
+    | 'parentCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly modifyingOverlay: $SingleLinkAccessor<RegulatoryOverlay>;
-    readonly targetOfEffect: $SingleLinkAccessor<EffectDescription>;
+    readonly tariffHeading: $SingleLinkAccessor<TradeGood>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChapterCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chapterCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DepthLevel'
-     */
-    readonly depthLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +88,27 @@ export namespace TariffHeading {
     /**
      *   property status: active
      *
-     *   display name: 'SectionCode'
+     *   display name: 'Level'
      */
-    readonly sectionCode: $PropType['string'] | undefined;
+    readonly level: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParentCode'
+     */
+    readonly parentCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface TariffHeading extends $ObjectTypeDefinition {
     strictProps: TariffHeading.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TariffHeading';
-    description: 'A node in the HS hierarchical classification tree representing a heading or subheading level.';
+    description: 'A node in the HS hierarchical classification tree (section / chapter / heading / subheading).';
     displayName: 'Tariff Heading';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface TariffHeading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      modifyingOverlay: $ObjectMetadata.Link<RegulatoryOverlay, false>;
-      targetOfEffect: $ObjectMetadata.Link<EffectDescription, false>;
+      tariffHeading: $ObjectMetadata.Link<TradeGood, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +175,15 @@ export interface TariffHeading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChapterCode'
+       *   display name: 'CanonicalTargetId'
        */
-      chapterCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DepthLevel'
-       */
-      depthLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +223,27 @@ export interface TariffHeading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SectionCode'
+       *   display name: 'Level'
        */
-      sectionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      level: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParentCode'
+       */
+      parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

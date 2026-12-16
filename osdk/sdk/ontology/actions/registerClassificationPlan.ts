@@ -11,22 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerClassificationPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorBoundary: {
-      displayName: 'ActorBoundary';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ceiling: {
-      displayName: 'Ceiling';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    constitutionalStatus: {
-      displayName: 'ConstitutionalStatus';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +22,12 @@ export namespace registerClassificationPlan {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    domainRef: {
+      displayName: 'DomainRef';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +53,29 @@ export namespace registerClassificationPlan {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     planName: {
       displayName: 'PlanName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    scaffoldFlag: {
-      displayName: 'ScaffoldFlag';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +92,14 @@ export namespace registerClassificationPlan {
   };
 
   /**
-   * Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints.
+   * Registers a new classification plan with execution mode, validation digest, and egress posture constraints.
    */
   export interface Params {
-    readonly actorBoundary: ActionParam.PrimitiveType<'string'>;
-
-    readonly ceiling?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly constitutionalStatus: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly domainRef: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +109,13 @@ export namespace registerClassificationPlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly planName: ActionParam.PrimitiveType<'string'>;
 
-    readonly scaffoldFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace registerClassificationPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints.
+     * Registers a new classification plan with execution mode, validation digest, and egress posture constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerClassificationPlan.Params,
@@ -132,29 +140,30 @@ export namespace registerClassificationPlan {
 }
 
 /**
- * Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints.
+ * Registers a new classification plan with execution mode, validation digest, and egress posture constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorBoundary
- * @param {ActionParam.PrimitiveType<"string">} [ceiling]
- * @param {ActionParam.PrimitiveType<"string">} constitutionalStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} domainRef
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planName
- * @param {ActionParam.PrimitiveType<"boolean">} [scaffoldFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerClassificationPlan extends ActionDefinition<registerClassificationPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerClassificationPlan';
-    description: 'Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints.';
+    description: 'Registers a new classification plan with execution mode, validation digest, and egress posture constraints.';
     displayName: 'Register Classification Plan';
     modifiedEntities: {
       ClassificationPlan: {

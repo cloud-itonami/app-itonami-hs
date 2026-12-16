@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/hs-murakumo-classification-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/hs-classification-actor-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-hs-v1';
 /**

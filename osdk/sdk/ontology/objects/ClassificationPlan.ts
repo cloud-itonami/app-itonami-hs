@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { TradeGood } from './TradeGood.js';
+import type { RegulatoryOverlay } from './RegulatoryOverlay.js';
 import type { EffectDescription } from './EffectDescription.js';
 import type { ActorManifest } from './ActorManifest.js';
 import type {
@@ -18,49 +20,46 @@ import type {
 
 export namespace ClassificationPlan {
   export type PropertyKeys =
-    | 'actorBoundary'
-    | 'ceiling'
-    | 'constitutionalStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainRef'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'planName'
-    | 'scaffoldFlag'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly effectDescriptions: EffectDescription.ObjectSet;
-    readonly governingManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly actorManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly classificationPlan: $SingleLinkAccessor<TradeGood>;
+    readonly emittingPlan: EffectDescription.ObjectSet;
+    readonly subjectGoods: RegulatoryOverlay.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorBoundary'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorBoundary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Ceiling'
-     */
-    readonly ceiling: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConstitutionalStatus'
-     */
-    readonly constitutionalStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainRef'
+     */
+    readonly domainRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +87,27 @@ export namespace ClassificationPlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlanName'
      */
     readonly planName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScaffoldFlag'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scaffoldFlag: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +150,7 @@ export interface ClassificationPlan extends $ObjectTypeDefinition {
     strictProps: ClassificationPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClassificationPlan';
-    description: 'A pure-function plan boundary cell that describes tariff classification effects for a trade good without executing them.';
+    description: 'A registered plan describing how a set of trade goods should be classified, including scope and execution constraints.';
     displayName: 'Classification Plan';
     icon: {
       type: 'blueprint';
@@ -148,14 +159,16 @@ export interface ClassificationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      effectDescriptions: $ObjectMetadata.Link<EffectDescription, true>;
-      governingManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      actorManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      classificationPlan: $ObjectMetadata.Link<TradeGood, false>;
+      emittingPlan: $ObjectMetadata.Link<EffectDescription, true>;
+      subjectGoods: $ObjectMetadata.Link<RegulatoryOverlay, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,27 +177,21 @@ export interface ClassificationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorBoundary'
+       *   display name: 'CanonicalTargetId'
        */
-      actorBoundary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Ceiling'
-       */
-      ceiling: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConstitutionalStatus'
-       */
-      constitutionalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainRef'
+       */
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +219,27 @@ export interface ClassificationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlanName'
        */
       planName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScaffoldFlag'
+       *   display name: 'RepositoryAnchorId'
        */
-      scaffoldFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

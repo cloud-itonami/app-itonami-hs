@@ -14,6 +14,8 @@ export {
   ActorManifest,
   ClassificationPlan,
   EffectDescription,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RegulatoryOverlay,
   TariffHeading,
   TradeGood,
