@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EffectDescription } from './EffectDescription.js';
+import type { ClassificationPlan } from './ClassificationPlan.js';
+import type { TariffHeading } from './TariffHeading.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +20,35 @@ import type {
 
 export namespace TradeGood {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cpcCode'
     | 'createdAt'
+    | 'description'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'goodsDescription'
     | 'governanceStatus'
     | 'gtin'
     | 'isicCode'
-    | 'originCountryCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classifyingEffect: $SingleLinkAccessor<EffectDescription>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly classifiedGoods: ClassificationPlan.ObjectSet;
+    readonly mappedGoods: TariffHeading.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +61,12 @@ export namespace TradeGood {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Description'
+     */
+    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +88,6 @@ export namespace TradeGood {
     /**
      *   property status: active
      *
-     *   display name: 'GoodsDescription'
-     */
-    readonly goodsDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -92,9 +106,15 @@ export namespace TradeGood {
     /**
      *   property status: active
      *
-     *   display name: 'OriginCountryCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originCountryCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +157,7 @@ export interface TradeGood extends $ObjectTypeDefinition {
     strictProps: TradeGood.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TradeGood';
-    description: 'A physical or digital trade good subject to tariff classification under the Harmonized System.';
+    description: 'A physical or digital good subject to international tariff classification under the Harmonized System.';
     displayName: 'Trade Good';
     icon: {
       type: 'blueprint';
@@ -146,18 +166,27 @@ export interface TradeGood extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifyingEffect: $ObjectMetadata.Link<EffectDescription, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      classifiedGoods: $ObjectMetadata.Link<ClassificationPlan, true>;
+      mappedGoods: $ObjectMetadata.Link<TariffHeading, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +199,12 @@ export interface TradeGood extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Description'
+       */
+      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +226,6 @@ export interface TradeGood extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GoodsDescription'
-       */
-      goodsDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +244,15 @@ export interface TradeGood extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginCountryCode'
+       *   display name: 'OntologyVerificationState'
        */
-      originCountryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

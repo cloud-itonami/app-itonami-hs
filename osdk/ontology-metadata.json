@@ -2,7 +2,7 @@
   "actionTypes": {
     "apply-regulatory-overlay": {
       "apiName": "apply-regulatory-overlay",
-      "description": "Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive.",
+      "description": "Applies a jurisdiction-specific regulatory overlay to a classification plan, constraining classification outcomes.",
       "displayName": "Apply Regulatory Overlay",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,12 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "effectiveUntil": {
+        "effectiveTo": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EffectiveUntil",
+          "displayName": "EffectiveTo",
           "required": false,
           "typeClasses": []
         },
@@ -136,6 +145,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "overlayType": {
           "dataType": {
             "type": "string"
@@ -143,6 +161,15 @@
           "description": "",
           "displayName": "OverlayType",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "emit-effect-description": {
       "apiName": "emit-effect-description",
-      "description": "Records a declarative effect description produced by a classification plan without executing it.",
+      "description": "Emits a pure-function effect description record from a classification plan without executing it.",
       "displayName": "Emit Effect Description",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidence": {
           "dataType": {
             "type": "double"
@@ -196,12 +232,12 @@
           "required": true,
           "typeClasses": []
         },
-        "effectKind": {
+        "effectType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EffectKind",
+          "displayName": "EffectType",
           "required": true,
           "typeClasses": []
         },
@@ -212,6 +248,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -249,15 +294,6 @@
               }
             }
           }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -294,21 +330,39 @@
             }
           }
         },
-        "requiresExecution": {
+        "isExecuted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "RequiresExecution",
+          "displayName": "IsExecuted",
           "required": false,
           "typeClasses": []
         },
-        "targetHeadingCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetHeadingCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resultSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResultSummary",
           "required": true,
           "typeClasses": []
         },
@@ -336,8 +390,8 @@
     },
     "link-trade-good-to-heading": {
       "apiName": "link-trade-good-to-heading",
-      "description": "Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references.",
-      "displayName": "Link Trade Good to Heading",
+      "description": "Creates a link between a trade good and its assigned tariff heading in the HS hierarchy.",
+      "displayName": "Link Trade Good to Tariff Heading",
       "operations": [
         {
           "objectTypeApiName": "TradeGood",
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cpcCode": {
           "dataType": {
             "type": "string"
@@ -361,6 +424,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -407,15 +479,6 @@
               }
             }
           }
-        },
-        "goodsDescription": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GoodsDescription",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -470,12 +533,21 @@
           "required": true,
           "typeClasses": []
         },
-        "originCountryCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginCountryCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,11 +575,187 @@
     },
     "register-classification-plan": {
       "apiName": "register-classification-plan",
-      "description": "Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints.",
+      "description": "Registers a new classification plan with execution mode, validation digest, and egress posture constraints.",
       "displayName": "Register Classification Plan",
       "operations": [
         {
           "objectTypeApiName": "ClassificationPlan",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-classification-plan",
+      "status": "ACTIVE"
+    },
+    "validate-actor-manifest": {
+      "apiName": "validate-actor-manifest",
+      "description": "Validates the actor manifest against governance and identity constraints, updating the validatedAt timestamp.",
+      "displayName": "Validate Actor Manifest",
+      "operations": [
+        {
+          "objectTypeApiName": "ActorManifest",
           "type": "createObject"
         }
       ],
@@ -521,12 +769,21 @@
           "required": true,
           "typeClasses": []
         },
-        "ceiling": {
+        "actorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Ceiling",
+          "displayName": "ActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -628,21 +885,30 @@
             }
           }
         },
-        "planName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PlanName",
-          "required": true,
-          "typeClasses": []
-        },
-        "scaffoldFlag": {
+        "isScaffold": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ScaffoldFlag",
+          "displayName": "IsScaffold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -655,170 +921,12 @@
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-classification-plan",
-      "status": "ACTIVE"
-    },
-    "validate-actor-manifest": {
-      "apiName": "validate-actor-manifest",
-      "description": "Validates the actor manifest against governance constraints and updates the last validation timestamp.",
-      "displayName": "Validate Actor Manifest",
-      "operations": [
-        {
-          "objectTypeApiName": "ActorManifest",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "actorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
+        "validatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceConstraints": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceConstraints",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lastValidatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastValidatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "manifestVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ManifestVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "pipelineBoundary": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PipelineBoundary",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "ValidatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hs under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -960,7 +1060,7 @@
           "apiName": "governedPlans",
           "cardinality": "MANY",
           "displayName": "governedPlans",
-          "linkTypeRid": "ri.ActorManifest.governs-actor.ClassificationPlan",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-governs-plan.ClassificationPlan",
           "objectTypeApiName": "ClassificationPlan",
           "status": "ACTIVE"
         }
@@ -969,7 +1069,7 @@
         "aliases": [],
         "apiName": "ActorManifest",
         "datasources": [],
-        "description": "The JSON-LD manifest declaring actor identity, governance constraints, and pipeline boundaries for the murakumo actor.",
+        "description": "A JSON-LD manifest declaring actor identity, governance posture, and pipeline boundaries for the HS classification actor.",
         "displayName": "Actor Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -979,12 +1079,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actorBoundary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorBoundary",
+            "rid": "ri.ActorManifest.actorBoundary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "actorId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ActorId",
             "rid": "ri.ActorManifest.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "constitutionalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConstitutionalStatus",
+            "rid": "ri.ActorManifest.constitutionalStatus",
             "status": {
               "type": "active"
             },
@@ -1039,18 +1175,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceConstraints": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceConstraints",
-            "rid": "ri.ActorManifest.governanceConstraints",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1063,36 +1187,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastValidatedAt": {
+          "isScaffold": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastValidatedAt",
-            "rid": "ri.ActorManifest.lastValidatedAt",
+            "displayName": "IsScaffold",
+            "rid": "ri.ActorManifest.isScaffold",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestVersion",
-            "rid": "ri.ActorManifest.manifestVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorManifest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipelineBoundary": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineBoundary",
-            "rid": "ri.ActorManifest.pipelineBoundary",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1105,6 +1229,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.ActorManifest.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.ActorManifest.validatedAt",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1269,7 @@
     "ClassificationPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,19 +1278,36 @@
       },
       "linkTypes": [
         {
-          "apiName": "effectDescriptions",
+          "apiName": "classificationPlan",
+          "cardinality": "ONE",
+          "displayName": "classificationPlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TradeGood.trade-good-classified-by-plan.ClassificationPlan",
+          "objectTypeApiName": "TradeGood",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "subjectGoods",
           "cardinality": "MANY",
-          "displayName": "effectDescriptions",
-          "linkTypeRid": "ri.ClassificationPlan.produces-effect-description.EffectDescription",
+          "displayName": "subjectGoods",
+          "linkTypeRid": "ri.ClassificationPlan.classification-plan-subject-to-overlay.RegulatoryOverlay",
+          "objectTypeApiName": "RegulatoryOverlay",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "emittingPlan",
+          "cardinality": "MANY",
+          "displayName": "emittingPlan",
+          "linkTypeRid": "ri.ClassificationPlan.classification-plan-emits-effect.EffectDescription",
           "objectTypeApiName": "EffectDescription",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingManifest",
+          "apiName": "actorManifest",
           "cardinality": "ONE",
-          "displayName": "governingManifest",
+          "displayName": "actorManifest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.governs-actor.ClassificationPlan",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-governs-plan.ClassificationPlan",
           "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
@@ -1163,7 +1316,7 @@
         "aliases": [],
         "apiName": "ClassificationPlan",
         "datasources": [],
-        "description": "A pure-function plan boundary cell that describes tariff classification effects for a trade good without executing them.",
+        "description": "A registered plan describing how a set of trade goods should be classified, including scope and execution constraints.",
         "displayName": "Classification Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1173,36 +1326,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorBoundary": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorBoundary",
-            "rid": "ri.ClassificationPlan.actorBoundary",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ceiling": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Ceiling",
-            "rid": "ri.ClassificationPlan.ceiling",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "constitutionalStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConstitutionalStatus",
-            "rid": "ri.ClassificationPlan.constitutionalStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClassificationPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1215,6 +1344,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ClassificationPlan.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainRef",
+            "rid": "ri.ClassificationPlan.domainRef",
             "status": {
               "type": "active"
             },
@@ -1269,6 +1410,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClassificationPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "planName": {
             "dataType": {
               "type": "string"
@@ -1281,12 +1434,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scaffoldFlag": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ScaffoldFlag",
-            "rid": "ri.ClassificationPlan.scaffoldFlag",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClassificationPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.ClassificationPlan.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1327,7 +1492,7 @@
     "EffectDescription": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,28 +1501,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingPlan",
+          "apiName": "effectDescriptions",
           "cardinality": "ONE",
-          "displayName": "producingPlan",
+          "displayName": "effectDescriptions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ClassificationPlan.produces-effect-description.EffectDescription",
+          "linkTypeRid": "ri.ClassificationPlan.classification-plan-emits-effect.EffectDescription",
           "objectTypeApiName": "ClassificationPlan",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "classifiedGoods",
-          "cardinality": "MANY",
-          "displayName": "classifiedGoods",
-          "linkTypeRid": "ri.EffectDescription.classifies-trade-good.TradeGood",
-          "objectTypeApiName": "TradeGood",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "targetHeadings",
-          "cardinality": "MANY",
-          "displayName": "targetHeadings",
-          "linkTypeRid": "ri.EffectDescription.targets-tariff-heading.TariffHeading",
-          "objectTypeApiName": "TariffHeading",
           "status": "ACTIVE"
         }
       ],
@@ -1365,7 +1514,7 @@
         "aliases": [],
         "apiName": "EffectDescription",
         "datasources": [],
-        "description": "A declarative description of a classification effect produced by a murakumo plan cell, without execution.",
+        "description": "A pure-function output record describing a classification effect without executing it, per the attested-plan boundary.",
         "displayName": "Effect Description",
         "icon": {
           "color": "#2D72D2",
@@ -1375,6 +1524,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EffectDescription.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidence": {
             "dataType": {
               "type": "double"
@@ -1399,12 +1560,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "effectKind": {
+          "effectType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EffectKind",
-            "rid": "ri.EffectDescription.effectKind",
+            "displayName": "EffectType",
+            "rid": "ri.EffectDescription.effectType",
             "status": {
               "type": "active"
             },
@@ -1417,6 +1578,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EffectDescription.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.EffectDescription.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1447,18 +1620,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.EffectDescription.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1471,24 +1632,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresExecution": {
+          "isExecuted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RequiresExecution",
-            "rid": "ri.EffectDescription.requiresExecution",
+            "displayName": "IsExecuted",
+            "rid": "ri.EffectDescription.isExecuted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetHeadingCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetHeadingCode",
-            "rid": "ri.EffectDescription.targetHeadingCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EffectDescription.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EffectDescription.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resultSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResultSummary",
+            "rid": "ri.EffectDescription.resultSummary",
             "status": {
               "type": "active"
             },
@@ -1529,7 +1714,7 @@
     "RegulatoryOverlay": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1538,11 +1723,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "modifiedHeadings",
-          "cardinality": "MANY",
-          "displayName": "modifiedHeadings",
-          "linkTypeRid": "ri.RegulatoryOverlay.modifies-classification.TariffHeading",
-          "objectTypeApiName": "TariffHeading",
+          "apiName": "regulatoryOverlay",
+          "cardinality": "ONE",
+          "displayName": "regulatoryOverlay",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ClassificationPlan.classification-plan-subject-to-overlay.RegulatoryOverlay",
+          "objectTypeApiName": "ClassificationPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1550,7 +1736,7 @@
         "aliases": [],
         "apiName": "RegulatoryOverlay",
         "datasources": [],
-        "description": "A country-specific tariff or regulatory overlay that modifies base HS classification outcomes.",
+        "description": "A country-specific or jurisdiction-specific regulatory layer that modifies or constrains tariff classification outcomes.",
         "displayName": "Regulatory Overlay",
         "icon": {
           "color": "#2D72D2",
@@ -1560,6 +1746,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegulatoryOverlay.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1584,12 +1782,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "effectiveUntil": {
+          "effectiveTo": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EffectiveUntil",
-            "rid": "ri.RegulatoryOverlay.effectiveUntil",
+            "displayName": "EffectiveTo",
+            "rid": "ri.RegulatoryOverlay.effectiveTo",
             "status": {
               "type": "active"
             },
@@ -1668,12 +1866,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegulatoryOverlay.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "overlayType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OverlayType",
             "rid": "ri.RegulatoryOverlay.overlayType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegulatoryOverlay.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1714,7 +1936,7 @@
     "TariffHeading": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1723,21 +1945,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetOfEffect",
+          "apiName": "tariffHeading",
           "cardinality": "ONE",
-          "displayName": "targetOfEffect",
+          "displayName": "tariffHeading",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EffectDescription.targets-tariff-heading.TariffHeading",
-          "objectTypeApiName": "EffectDescription",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "modifyingOverlay",
-          "cardinality": "ONE",
-          "displayName": "modifyingOverlay",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegulatoryOverlay.modifies-classification.TariffHeading",
-          "objectTypeApiName": "RegulatoryOverlay",
+          "linkTypeRid": "ri.TradeGood.trade-good-mapped-to-heading.TariffHeading",
+          "objectTypeApiName": "TradeGood",
           "status": "ACTIVE"
         }
       ],
@@ -1745,7 +1958,7 @@
         "aliases": [],
         "apiName": "TariffHeading",
         "datasources": [],
-        "description": "A node in the HS hierarchical classification tree representing a heading or subheading level.",
+        "description": "A node in the HS hierarchical classification tree (section / chapter / heading / subheading).",
         "displayName": "Tariff Heading",
         "icon": {
           "color": "#2D72D2",
@@ -1755,12 +1968,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chapterCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChapterCode",
-            "rid": "ri.TariffHeading.chapterCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TariffHeading.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1773,18 +1986,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.TariffHeading.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "depthLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DepthLevel",
-            "rid": "ri.TariffHeading.depthLevel",
             "status": {
               "type": "active"
             },
@@ -1863,12 +2064,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionCode": {
+          "level": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectionCode",
-            "rid": "ri.TariffHeading.sectionCode",
+            "displayName": "Level",
+            "rid": "ri.TariffHeading.level",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TariffHeading.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentCode",
+            "rid": "ri.TariffHeading.parentCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TariffHeading.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1909,7 +2146,7 @@
     "TradeGood": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1918,12 +2155,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "classifyingEffect",
+          "apiName": "classifiedGoods",
+          "cardinality": "MANY",
+          "displayName": "classifiedGoods",
+          "linkTypeRid": "ri.TradeGood.trade-good-classified-by-plan.ClassificationPlan",
+          "objectTypeApiName": "ClassificationPlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mappedGoods",
+          "cardinality": "MANY",
+          "displayName": "mappedGoods",
+          "linkTypeRid": "ri.TradeGood.trade-good-mapped-to-heading.TariffHeading",
+          "objectTypeApiName": "TariffHeading",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "classifyingEffect",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EffectDescription.classifies-trade-good.TradeGood",
-          "objectTypeApiName": "EffectDescription",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hs-classification-actor-to-repository-anchor.TradeGood",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hs-classification-actor-to-canonical-parent.TradeGood",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2193,7 @@
         "aliases": [],
         "apiName": "TradeGood",
         "datasources": [],
-        "description": "A physical or digital trade good subject to tariff classification under the Harmonized System.",
+        "description": "A physical or digital good subject to international tariff classification under the Harmonized System.",
         "displayName": "Trade Good",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2203,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TradeGood.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cpcCode": {
             "dataType": {
               "type": "string"
@@ -1959,6 +2233,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.TradeGood.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Description",
+            "rid": "ri.TradeGood.description",
             "status": {
               "type": "active"
             },
@@ -2001,18 +2287,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "goodsDescription": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GoodsDescription",
-            "rid": "ri.TradeGood.goodsDescription",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2049,12 +2323,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originCountryCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginCountryCode",
-            "rid": "ri.TradeGood.originCountryCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TradeGood.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TradeGood.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2377,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hsClassificationActorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hsClassificationActorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hs-classification-actor-to-repository-anchor.TradeGood",
+          "objectTypeApiName": "TradeGood",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hsClassificationActorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hsClassificationActorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hs-classification-actor-to-canonical-parent.TradeGood",
+          "objectTypeApiName": "TradeGood",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHs",
-    "description": "Ontology for the Harmonized System tariff classification planning boundary, modeling the attested-plan scaffold that describes classification effects without executing them.",
-    "displayName": "HS Murakumo Classification Boundary",
+    "description": "Governed ontology for the HS (Harmonized System) tariff classification actor boundary, modelling trade goods, classification plans, regulatory overlays, effect descriptions, and actor manifests as att",
+    "displayName": "HS Classification Actor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hs-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

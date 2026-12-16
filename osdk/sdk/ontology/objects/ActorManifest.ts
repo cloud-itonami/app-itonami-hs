@@ -17,17 +17,20 @@ import type {
 
 export namespace ActorManifest {
   export type PropertyKeys =
+    | 'actorBoundary'
     | 'actorId'
+    | 'canonicalTargetId'
+    | 'constitutionalStatus'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'governanceConstraints'
     | 'governanceStatus'
-    | 'lastValidatedAt'
-    | 'manifestVersion'
-    | 'pipelineBoundary'
+    | 'isScaffold'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
@@ -38,9 +41,27 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
+     *   display name: 'ActorBoundary'
+     */
+    readonly actorBoundary: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ActorId'
      */
     readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConstitutionalStatus'
+     */
+    readonly constitutionalStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,39 +89,39 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceConstraints'
-     */
-    readonly governanceConstraints: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'IsScaffold'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly isScaffold: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineBoundary'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipelineBoundary: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     strictProps: ActorManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorManifest';
-    description: 'The JSON-LD manifest declaring actor identity, governance constraints, and pipeline boundaries for the murakumo actor.';
+    description: 'A JSON-LD manifest declaring actor identity, governance posture, and pipeline boundaries for the HS classification actor.';
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governedPlans: $ObjectMetadata.Link<ClassificationPlan, true>;
@@ -161,9 +182,27 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActorBoundary'
+       */
+      actorBoundary: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ActorId'
        */
       actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConstitutionalStatus'
+       */
+      constitutionalStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,39 +230,39 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceConstraints'
-       */
-      governanceConstraints: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'IsScaffold'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isScaffold: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineBoundary'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipelineBoundary: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

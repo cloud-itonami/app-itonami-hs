@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace linkTradeGoodToHeading {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cpcCode: {
       displayName: 'CpcCode';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace linkTradeGoodToHeading {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    description: {
+      displayName: 'Description';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -39,12 +51,6 @@ export namespace linkTradeGoodToHeading {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    goodsDescription: {
-      displayName: 'GoodsDescription';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -65,8 +71,14 @@ export namespace linkTradeGoodToHeading {
       nullable: false;
       type: 'string';
     };
-    originCountryCode: {
-      displayName: 'OriginCountryCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +98,16 @@ export namespace linkTradeGoodToHeading {
   };
 
   /**
-   * Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references.
+   * Creates a link between a trade good and its assigned tariff heading in the HS hierarchy.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cpcCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly description?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +115,15 @@ export namespace linkTradeGoodToHeading {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly goodsDescription?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly gtin: ActionParam.PrimitiveType<'string'>;
 
     readonly isicCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly originCountryCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace linkTradeGoodToHeading {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references.
+     * Creates a link between a trade good and its assigned tariff heading in the HS hierarchy.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: linkTradeGoodToHeading.Params,
@@ -132,30 +148,32 @@ export namespace linkTradeGoodToHeading {
 }
 
 /**
- * Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references.
+ * Creates a link between a trade good and its assigned tariff heading in the HS hierarchy.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cpcCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [description]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [goodsDescription]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} gtin
  * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"string">} [originCountryCode]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface linkTradeGoodToHeading extends ActionDefinition<linkTradeGoodToHeading.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'linkTradeGoodToHeading';
-    description: 'Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references.';
-    displayName: 'Link Trade Good to Heading';
+    description: 'Creates a link between a trade good and its assigned tariff heading in the HS hierarchy.';
+    displayName: 'Link Trade Good to Tariff Heading';
     modifiedEntities: {
       TradeGood: {
         created: true;

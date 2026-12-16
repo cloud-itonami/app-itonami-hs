@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hs under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objClassificationPlan = defineObject({
-  apiName: "ClassificationPlan",
-  displayName: "Classification Plan",
-  pluralDisplayName: "Classification Plans",
-  description: "A pure-function plan boundary cell that describes tariff classification effects for a trade good without executing them.",
+export const objTradeGood = defineObject({
+  apiName: "TradeGood",
+  displayName: "Trade Good",
+  pluralDisplayName: "Trade Goods",
+  description: "A physical or digital good subject to international tariff classification under the Harmonized System.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    planName: str(),
-    constitutionalStatus: str(),
-    actorBoundary: str(),
-    scaffoldFlag: bool(),
-    ceiling: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    gtin: str(),
+    cpcCode: str(),
+    isicCode: str(),
+    description: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,45 +154,48 @@ export const objTariffHeading = defineObject({
   apiName: "TariffHeading",
   displayName: "Tariff Heading",
   pluralDisplayName: "Tariff Headings",
-  description: "A node in the HS hierarchical classification tree representing a heading or subheading level.",
+  description: "A node in the HS hierarchical classification tree (section / chapter / heading / subheading).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     headingCode: str(),
-    sectionCode: str(),
-    chapterCode: str(),
+    level: str(),
+    parentCode: str(),
     description: str(),
-    depthLevel: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objTradeGood = defineObject({
-  apiName: "TradeGood",
-  displayName: "Trade Good",
-  pluralDisplayName: "Trade Goods",
-  description: "A physical or digital trade good subject to tariff classification under the Harmonized System.",
+export const objClassificationPlan = defineObject({
+  apiName: "ClassificationPlan",
+  displayName: "Classification Plan",
+  pluralDisplayName: "Classification Plans",
+  description: "A registered plan describing how a set of trade goods should be classified, including scope and execution constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    gtin: str(),
-    cpcCode: str(),
-    isicCode: str(),
-    goodsDescription: str(),
-    originCountryCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    planName: str(),
+    statusLabel: str(),
+    domainRef: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,7 +205,7 @@ export const objRegulatoryOverlay = defineObject({
   apiName: "RegulatoryOverlay",
   displayName: "Regulatory Overlay",
   pluralDisplayName: "Regulatory Overlays",
-  description: "A country-specific tariff or regulatory overlay that modifies base HS classification outcomes.",
+  description: "A country-specific or jurisdiction-specific regulatory layer that modifies or constrains tariff classification outcomes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -165,12 +214,15 @@ export const objRegulatoryOverlay = defineObject({
     jurisdictionCode: str(),
     overlayType: str(),
     effectiveFrom: ts(),
-    effectiveUntil: ts(),
+    effectiveTo: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +232,24 @@ export const objEffectDescription = defineObject({
   apiName: "EffectDescription",
   displayName: "Effect Description",
   pluralDisplayName: "Effect Descriptions",
-  description: "A declarative description of a classification effect produced by a murakumo plan cell, without execution.",
+  description: "A pure-function output record describing a classification effect without executing it, per the attested-plan boundary.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    effectKind: str(),
-    targetHeadingCode: str(),
+    effectType: str(),
+    resultSummary: str(),
     confidence: dbl(),
-    requiresExecution: bool(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isExecuted: bool(),
+    emittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,53 +259,33 @@ export const objActorManifest = defineObject({
   apiName: "ActorManifest",
   displayName: "Actor Manifest",
   pluralDisplayName: "Actor Manifests",
-  description: "The JSON-LD manifest declaring actor identity, governance constraints, and pipeline boundaries for the murakumo actor.",
+  description: "A JSON-LD manifest declaring actor identity, governance posture, and pipeline boundaries for the HS classification actor.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     actorId: str(),
-    manifestVersion: str(),
-    governanceConstraints: str(),
-    pipelineBoundary: str(),
-    lastValidatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    constitutionalStatus: str(),
+    actorBoundary: str(),
+    isScaffold: bool(),
+    validatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProducesEffectDescription = defineLink({
-  apiName: "producesEffectDescription",
+export const linkTradeGoodClassifiedByPlan = defineLink({
+  apiName: "tradeGoodClassifiedByPlan",
   one: {
-    object: objClassificationPlan,
-    metadata: {
-      apiName: "effectDescriptions",
-      displayName: "effectDescriptions",
-      pluralDisplayName: "effectDescriptions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEffectDescription,
-    metadata: {
-      apiName: "producingPlan",
-      displayName: "producingPlan",
-      pluralDisplayName: "producingPlan",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkClassifiesTradeGood = defineLink({
-  apiName: "classifiesTradeGood",
-  one: {
-    object: objEffectDescription,
+    object: objTradeGood,
     metadata: {
       apiName: "classifiedGoods",
       displayName: "classifiedGoods",
@@ -259,65 +294,88 @@ export const linkClassifiesTradeGood = defineLink({
     },
   },
   toMany: {
+    object: objClassificationPlan,
+    metadata: {
+      apiName: "classificationPlan",
+      displayName: "classificationPlan",
+      pluralDisplayName: "classificationPlan",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTradeGoodMappedToHeading = defineLink({
+  apiName: "tradeGoodMappedToHeading",
+  one: {
     object: objTradeGood,
     metadata: {
-      apiName: "classifyingEffect",
-      displayName: "classifyingEffect",
-      pluralDisplayName: "classifyingEffect",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTargetsTariffHeading = defineLink({
-  apiName: "targetsTariffHeading",
-  one: {
-    object: objEffectDescription,
-    metadata: {
-      apiName: "targetHeadings",
-      displayName: "targetHeadings",
-      pluralDisplayName: "targetHeadings",
+      apiName: "mappedGoods",
+      displayName: "mappedGoods",
+      pluralDisplayName: "mappedGoods",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTariffHeading,
     metadata: {
-      apiName: "targetOfEffect",
-      displayName: "targetOfEffect",
-      pluralDisplayName: "targetOfEffect",
+      apiName: "tariffHeading",
+      displayName: "tariffHeading",
+      pluralDisplayName: "tariffHeading",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkModifiesClassification = defineLink({
-  apiName: "modifiesClassification",
+export const linkClassificationPlanSubjectToOverlay = defineLink({
+  apiName: "classificationPlanSubjectToOverlay",
   one: {
+    object: objClassificationPlan,
+    metadata: {
+      apiName: "subjectGoods",
+      displayName: "subjectGoods",
+      pluralDisplayName: "subjectGoods",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objRegulatoryOverlay,
     metadata: {
-      apiName: "modifiedHeadings",
-      displayName: "modifiedHeadings",
-      pluralDisplayName: "modifiedHeadings",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTariffHeading,
-    metadata: {
-      apiName: "modifyingOverlay",
-      displayName: "modifyingOverlay",
-      pluralDisplayName: "modifyingOverlay",
+      apiName: "regulatoryOverlay",
+      displayName: "regulatoryOverlay",
+      pluralDisplayName: "regulatoryOverlay",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGovernsActor = defineLink({
-  apiName: "governsActor",
+export const linkClassificationPlanEmitsEffect = defineLink({
+  apiName: "classificationPlanEmitsEffect",
+  one: {
+    object: objClassificationPlan,
+    metadata: {
+      apiName: "emittingPlan",
+      displayName: "emittingPlan",
+      pluralDisplayName: "emittingPlan",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEffectDescription,
+    metadata: {
+      apiName: "effectDescriptions",
+      displayName: "effectDescriptions",
+      pluralDisplayName: "effectDescriptions",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkActorManifestGovernsPlan = defineLink({
+  apiName: "actorManifestGovernsPlan",
   one: {
     object: objActorManifest,
     metadata: {
@@ -330,26 +388,91 @@ export const linkGovernsActor = defineLink({
   toMany: {
     object: objClassificationPlan,
     metadata: {
-      apiName: "governingManifest",
-      displayName: "governingManifest",
-      pluralDisplayName: "governingManifest",
+      apiName: "actorManifest",
+      displayName: "actorManifest",
+      pluralDisplayName: "actorManifest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hsClassificationActorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hsClassificationActorGovernedRecords",
+      displayName: "hsClassificationActorGovernedRecords",
+      pluralDisplayName: "hsClassificationActorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeGood,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hsClassificationActorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hsClassificationActorDomainItems",
+      displayName: "hsClassificationActorDomainItems",
+      pluralDisplayName: "hsClassificationActorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTradeGood,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterClassificationPlan = defineCreateObjectAction({
   objectType: objClassificationPlan,
   apiName: "register-classification-plan",
   displayName: "Register Classification Plan",
-  description: "Registers a new murakumo plan boundary cell as a classification plan with constitutional status and ceiling constraints.",
+  description: "Registers a new classification plan with execution mode, validation digest, and egress posture constraints.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     planName: reqStr(),
-    constitutionalStatus: reqStr(),
-    actorBoundary: reqStr(),
+    statusLabel: reqStr(),
+    domainRef: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionLinkTradeGoodToHeading = defineCreateObjectAction({
+  objectType: objTradeGood,
+  apiName: "link-trade-good-to-heading",
+  displayName: "Link Trade Good to Tariff Heading",
+  description: "Creates a link between a trade good and its assigned tariff heading in the HS hierarchy.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gtin: reqStr(),
+    cpcCode: reqStr(),
+    isicCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,12 +485,12 @@ export const actionEmitEffectDescription = defineCreateObjectAction({
   objectType: objEffectDescription,
   apiName: "emit-effect-description",
   displayName: "Emit Effect Description",
-  description: "Records a declarative effect description produced by a classification plan without executing it.",
+  description: "Emits a pure-function effect description record from a classification plan without executing it.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    effectKind: reqStr(),
-    targetHeadingCode: reqStr(),
+    effectType: reqStr(),
+    resultSummary: reqStr(),
     confidence: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -381,7 +504,7 @@ export const actionApplyRegulatoryOverlay = defineCreateObjectAction({
   objectType: objRegulatoryOverlay,
   apiName: "apply-regulatory-overlay",
   displayName: "Apply Regulatory Overlay",
-  description: "Applies a country-specific tariff or regulatory overlay to a tariff heading, marking it active or inactive.",
+  description: "Applies a jurisdiction-specific regulatory overlay to a classification plan, constraining classification outcomes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -400,32 +523,13 @@ export const actionValidateActorManifest = defineCreateObjectAction({
   objectType: objActorManifest,
   apiName: "validate-actor-manifest",
   displayName: "Validate Actor Manifest",
-  description: "Validates the actor manifest against governance constraints and updates the last validation timestamp.",
+  description: "Validates the actor manifest against governance and identity constraints, updating the validatedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     actorId: reqStr(),
-    manifestVersion: reqStr(),
-    governanceConstraints: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionLinkTradeGoodToHeading = defineCreateObjectAction({
-  objectType: objTradeGood,
-  apiName: "link-trade-good-to-heading",
-  displayName: "Link Trade Good to Heading",
-  description: "Associates a trade good with a tariff heading via a classification effect, recording GTIN/CPC/ISIC cross-references.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    gtin: reqStr(),
-    cpcCode: reqStr(),
-    isicCode: reqStr(),
+    constitutionalStatus: reqStr(),
+    actorBoundary: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

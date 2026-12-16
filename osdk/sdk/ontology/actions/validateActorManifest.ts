@@ -11,8 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateActorManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorBoundary: {
+      displayName: 'ActorBoundary';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     actorId: {
       displayName: 'ActorId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    constitutionalStatus: {
+      displayName: 'ConstitutionalStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,38 +59,38 @@ export namespace validateActorManifest {
       nullable: false;
       type: 'string';
     };
-    governanceConstraints: {
-      displayName: 'GovernanceConstraints';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastValidatedAt: {
-      displayName: 'LastValidatedAt';
+    isScaffold: {
+      displayName: 'IsScaffold';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    manifestVersion: {
-      displayName: 'ManifestVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    pipelineBoundary: {
-      displayName: 'PipelineBoundary';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validatedAt: {
+      displayName: 'ValidatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,10 +104,16 @@ export namespace validateActorManifest {
   };
 
   /**
-   * Validates the actor manifest against governance constraints and updates the last validation timestamp.
+   * Validates the actor manifest against governance and identity constraints, updating the validatedAt timestamp.
    */
   export interface Params {
+    readonly actorBoundary: ActionParam.PrimitiveType<'string'>;
+
     readonly actorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly constitutionalStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,17 +123,17 @@ export namespace validateActorManifest {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceConstraints: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isScaffold?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly manifestVersion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pipelineBoundary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +141,7 @@ export namespace validateActorManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Validates the actor manifest against governance constraints and updates the last validation timestamp.
+     * Validates the actor manifest against governance and identity constraints, updating the validatedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateActorManifest.Params,
@@ -132,29 +156,32 @@ export namespace validateActorManifest {
 }
 
 /**
- * Validates the actor manifest against governance constraints and updates the last validation timestamp.
+ * Validates the actor manifest against governance and identity constraints, updating the validatedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actorBoundary
  * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} constitutionalStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceConstraints
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
- * @param {ActionParam.PrimitiveType<"string">} manifestVersion
- * @param {ActionParam.PrimitiveType<"string">} [pipelineBoundary]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isScaffold]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [validatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateActorManifest extends ActionDefinition<validateActorManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateActorManifest';
-    description: 'Validates the actor manifest against governance constraints and updates the last validation timestamp.';
+    description: 'Validates the actor manifest against governance and identity constraints, updating the validatedAt timestamp.';
     displayName: 'Validate Actor Manifest';
     modifiedEntities: {
       ActorManifest: {

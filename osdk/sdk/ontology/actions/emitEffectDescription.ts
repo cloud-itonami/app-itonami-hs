@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitEffectDescription {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidence: {
       displayName: 'Confidence';
       multiplicity: false;
@@ -23,8 +29,8 @@ export namespace emitEffectDescription {
       nullable: false;
       type: 'timestamp';
     };
-    effectKind: {
-      displayName: 'EffectKind';
+    effectType: {
+      displayName: 'EffectType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,6 +40,12 @@ export namespace emitEffectDescription {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    emittedAt: {
+      displayName: 'EmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,26 +59,32 @@ export namespace emitEffectDescription {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresExecution: {
-      displayName: 'RequiresExecution';
+    isExecuted: {
+      displayName: 'IsExecuted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    targetHeadingCode: {
-      displayName: 'TargetHeadingCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resultSummary: {
+      displayName: 'ResultSummary';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace emitEffectDescription {
   };
 
   /**
-   * Records a declarative effect description produced by a classification plan without executing it.
+   * Emits a pure-function effect description record from a classification plan without executing it.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidence: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectKind: ActionParam.PrimitiveType<'string'>;
+    readonly effectType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresExecution?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isExecuted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly targetHeadingCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resultSummary: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace emitEffectDescription {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a declarative effect description produced by a classification plan without executing it.
+     * Emits a pure-function effect description record from a classification plan without executing it.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitEffectDescription.Params,
@@ -132,29 +156,32 @@ export namespace emitEffectDescription {
 }
 
 /**
- * Records a declarative effect description produced by a classification plan without executing it.
+ * Emits a pure-function effect description record from a classification plan without executing it.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} effectKind
+ * @param {ActionParam.PrimitiveType<"string">} effectType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresExecution]
- * @param {ActionParam.PrimitiveType<"string">} targetHeadingCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isExecuted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} resultSummary
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitEffectDescription extends ActionDefinition<emitEffectDescription.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitEffectDescription';
-    description: 'Records a declarative effect description produced by a classification plan without executing it.';
+    description: 'Emits a pure-function effect description record from a classification plan without executing it.';
     displayName: 'Emit Effect Description';
     modifiedEntities: {
       EffectDescription: {

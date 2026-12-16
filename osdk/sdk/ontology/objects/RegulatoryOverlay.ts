@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TariffHeading } from './TariffHeading.js';
+import type { ClassificationPlan } from './ClassificationPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace RegulatoryOverlay {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effectiveFrom'
-    | 'effectiveUntil'
+    | 'effectiveTo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
     | 'jurisdictionCode'
+    | 'ontologyVerificationState'
     | 'overlayType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly modifiedHeadings: TariffHeading.ObjectSet;
+    readonly regulatoryOverlay: $SingleLinkAccessor<ClassificationPlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +59,9 @@ export namespace RegulatoryOverlay {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveUntil'
+     *   display name: 'EffectiveTo'
      */
-    readonly effectiveUntil: $PropType['timestamp'] | undefined;
+    readonly effectiveTo: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace RegulatoryOverlay {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OverlayType'
      */
     readonly overlayType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RegulatoryOverlay extends $ObjectTypeDefinition {
     strictProps: RegulatoryOverlay.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegulatoryOverlay';
-    description: 'A country-specific tariff or regulatory overlay that modifies base HS classification outcomes.';
+    description: 'A country-specific or jurisdiction-specific regulatory layer that modifies or constrains tariff classification outcomes.';
     displayName: 'Regulatory Overlay';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface RegulatoryOverlay extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      modifiedHeadings: $ObjectMetadata.Link<TariffHeading, true>;
+      regulatoryOverlay: $ObjectMetadata.Link<ClassificationPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +200,9 @@ export interface RegulatoryOverlay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveUntil'
+       *   display name: 'EffectiveTo'
        */
-      effectiveUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      effectiveTo: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface RegulatoryOverlay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OverlayType'
        */
       overlayType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
